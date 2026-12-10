@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaeoh Shin, Ph.D.</title>
+  <meta
+    name="description"
+    content="Computational scientist with a PhD in theoretical biophysics, working at the intersection of physics-based modeling and modern AI for protein systems."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root,
+    [data-theme="paper"] {
+      --bg: #ece7de;
+      --surface-hover: rgba(42, 38, 32, 0.045);
+      --ink: #25231f;
+      --ink-secondary: #58534a;
+      --ink-muted: #787267;
+      --accent: #32544f;
+      --accent-soft: rgba(50, 84, 79, 0.14);
+      --rule: rgba(37, 35, 31, 0.12);
+      --rule-strong: rgba(37, 35, 31, 0.25);
+      --focus-ring: rgba(50, 84, 79, 0.45);
+      --grain-opacity: 0.032;
+    }
+
+    [data-theme="dusk"] {
+      --bg: #232220;
+      --surface-hover: rgba(235, 229, 218, 0.05);
+      --ink: #ddd7cc;
+      --ink-secondary: #aba498;
+      --ink-muted: #847e73;
+      --accent: #8cb2ac;
+      --accent-soft: rgba(140, 178, 172, 0.18);
+      --rule: rgba(221, 215, 204, 0.11);
+      --rule-strong: rgba(221, 215, 204, 0.22);
+      --focus-ring: rgba(140, 178, 172, 0.5);
+      --grain-opacity: 0.04;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      font-size: 0.96875rem;
+      line-height: 1.78;
+      overflow-wrap: break-word;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background-color: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 5.5rem 1.75rem 4.5rem;
+      animation: fadeIn 0.42s ease both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .site-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .identity {
+      min-width: 0;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .site-name {
+      margin: 0;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .site-subname {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .affiliation {
+      margin: 0.45rem 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding-top: 0.25rem;
+    }
+
+    .control-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.02em;
+      color: var(--ink-secondary);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .control-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--rule-strong);
+      color: var(--ink);
+    }
+
+    .tone-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .section {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .section-label {
+      margin: 0 0 1.05rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .bio-content p {
+      margin: 0 0 0.9rem;
+      font-size: 0.965rem;
+      color: var(--ink);
+    }
+
+    .bio-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pub-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .pub-item {
+      display: grid;
+      grid-template-columns: 3.1rem 1fr;
+      gap: 0.15rem 1rem;
+      align-items: baseline;
+    }
+
+    .pub-year {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+
+    .pub-body {
+      min-width: 0;
+    }
+
+    .pub-title {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 500;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+
+    .pub-venue {
+      display: block;
+      margin-top: 0.18rem;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .pub-venue.is-plain {
+      font-style: normal;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.9rem 1.5rem;
+    }
+
+    .email-display {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+    }
+
+    .text-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      padding-bottom: 1px;
+      transition: color 0.18s ease;
+    }
+
+    .text-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--rule-strong);
+      transition: background-color 0.2s ease;
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+    }
+
+    .text-link:hover::after {
+      background-color: var(--accent);
+    }
+
+    .link-arrow {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .text-link:hover .link-arrow {
+      color: var(--accent);
+      transform: translate(1.5px, -1.5px);
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 3rem 1.25rem 3rem;
+      }
+
+      .site-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding-bottom: 1.6rem;
+      }
+
+      .controls {
+        padding-top: 0;
+      }
+
+      .site-name {
+        font-size: 1.6rem;
+      }
+
+      .section {
+        padding: 1.65rem 0;
+      }
+
+      .pub-item {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page,
+      body,
+      .control-btn,
+      .text-link::after,
+      .link-arrow {
+        animation: none;
+        transition: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+        font-size: 10.5pt;
+      }
+
+      body::before,
+      .controls {
+        display: none;
+      }
+
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <div class="identity">
+        <div class="name-row">
+          <h1 class="site-name">Jaeoh Shin</h1>
+          <span class="site-subname">Ph.D.</span>
+        </div>
+        <p class="affiliation">
+          Research Fellow, School of Computational Sciences · KIAS, Seoul
+        </p>
+      </div>
+
+      <div class="controls" aria-label="Display settings">
+        <button id="theme-toggle" type="button" class="control-btn" aria-label="Toggle comfortable page tone" aria-pressed="false">
+          <span class="tone-dot" aria-hidden="true"></span>
+          <span id="theme-label">Dusk</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="section bio" aria-label="About">
+      <div class="bio-content">
+        <p>
+          Computational scientist with a PhD in theoretical biophysics, working at the intersection of physics-based modeling and modern AI for protein systems.
+        </p>
+        <p>
+          My research spans molecular simulation, protein structure prediction, and ML-driven workflows, grounded in the physical principles governing molecular behavior. I focus on integrating rigorous physics with AI's pattern-recognition power so fundamental insights about protein systems translate into real-world impact, particularly in therapeutic discovery.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="label-work">
+      <h2 id="label-work" class="section-label">Recent Work</h2>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-year">2026</span>
+          <div class="pub-body">
+            <span class="pub-title">CASP17 — Ligand Category Lead</span>
+            <span class="pub-venue is-plain">Multi-model co-folding evaluation and ligand-pose selection</span>
+          </div>
+        </li>
+        <li class="pub-item">
+          <span class="pub-year">2026</span>
+          <div class="pub-body">
+            <span class="pub-title">Evaluating BioEmu-Generated Kinase Ensembles Reveals Structure Selection as the Virtual Screening Bottleneck</span>
+            <span class="pub-venue">J. Chem. Inf. Model. 66, 9905</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="label-contact">
+      <h2 id="label-contact" class="section-label">Contact</h2>
+      <div class="contact-row">
+        <span class="email-display">firstname + lastname @ kias.re.kr</span>
+        <ul class="link-list">
+          <li>
+            <a class="text-link" href="https://scholar.google.com/citations?user=XdTrBIAAAAAJ" target="_blank" rel="noopener noreferrer">
+              <span>Google Scholar</span>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="text-link" href="https://github.com/jaeohshin" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_THEME = "researcher_site_theme";
+      let currentTheme = "paper";
+      try {
+        const saved = window.localStorage.getItem(STORAGE_THEME);
+        if (saved === "dusk" || saved === "paper") currentTheme = saved;
+      } catch (_) {}
+
+      const btn = document.getElementById("theme-toggle");
+      const label = document.getElementById("theme-label");
+
+      function apply(theme) {
+        currentTheme = theme === "dusk" ? "dusk" : "paper";
+        document.documentElement.setAttribute("data-theme", currentTheme);
+        try {
+          window.localStorage.setItem(STORAGE_THEME, currentTheme);
+        } catch (_) {}
+        const isPaper = currentTheme === "paper";
+        label.textContent = isPaper ? "Dusk" : "Paper";
+        btn.setAttribute("aria-pressed", String(!isPaper));
+      }
+
+      btn.addEventListener("click", () => {
+        apply(currentTheme === "paper" ? "dusk" : "paper");
+      });
+
+      apply(currentTheme);
+    })();
+  </script>
+</body>
+</html>
